@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>All Products</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f1f3f6;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:50px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th{
+    background:#4facfe;
+    color:white;
+    padding:18px;
+    font-size:22px;
+}
+
+td{
+    padding:18px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+    font-size:20px;
+}
+
+tr:hover{
+    background:#f5f5f5;
+}
+
+.top-btn{
+    margin-bottom:25px;
+}
+
+.top-btn a{
+    text-decoration:none;
+    background:#4facfe;
+    color:white;
+    padding:14px 22px;
+    border-radius:10px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.top-btn a:hover{
+    background:#008cff;
+}
+
+.btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.update{
+    background:green;
+}
+
+.delete{
+    background:red;
+}
+
+.update:hover{
+    background:darkgreen;
+}
+
+.delete:hover{
+    background:darkred;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📦 Product Dashboard</h1>
+
+<div class="top-btn">
+    <a href="/insert.html">+ Add Product</a>
+</div>
+
+<table>
+
+<tr>
+
+    <th>ID</th>
+    <th>Name</th>
+    <th>Brand</th>
+    <th>Category</th>
+    <th>Quantity</th>
+    <th>Price</th>
+    <th>Description</th>
+    <th>Actions</th>
+
+</tr>
+
+<tr th:each="product : ${products}">
+
+    <td th:text="${product.pid}"></td>
+
+    <td th:text="${product.pname}"></td>
+
+    <td th:text="${product.brand}"></td>
+
+    <td th:text="${product.category}"></td>
+
+    <td th:text="${product.quantity}"></td>
+
+    <td th:text="${product.price}"></td>
+
+    <td th:text="${product.description}"></td>
+
+    <td>
+
+        <a th:href="'/edit/' + ${product.pid}">
+            <button class="btn update">Update</button>
+        </a>
+
+        <a th:href="'/delete/' + ${product.pid}">
+            <button class="btn delete">Delete</button>
+        </a>
+
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>

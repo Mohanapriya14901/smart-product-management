@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Product Form</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(to right,#4facfe,#00f2fe);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:450px;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0px 8px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#333;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+textarea{
+    resize:none;
+    height:90px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#4facfe;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#008cff;
+    transform:scale(1.02);
+}
+
+.back-btn{
+    background:#555;
+    margin-top:15px;
+}
+
+.back-btn:hover{
+    background:black;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Product 🚀</h1>
+
+    <form action="/saveproduct" method="post">
+
+        <input type="number"
+               name="pid"
+               placeholder="Enter Product ID"
+               required>
+
+        <input type="text"
+               name="pname"
+               placeholder="Enter Product Name"
+               required>
+
+        <input type="text"
+               name="brand"
+               placeholder="Enter Brand Name"
+               required>
+
+        <select name="category" required>
+
+            <option value="">Select Category</option>
+
+            <option>Mobile</option>
+
+            <option>Laptop</option>
+
+            <option>Fashion</option>
+
+            <option>Electronics</option>
+
+            <option>Home Appliance</option>
+
+            <option>Gaming</option>
+
+            <option>Accessories</option>
+
+        </select>
+
+        <input type="number"
+               name="quantity"
+               placeholder="Enter Quantity"
+               required>
+
+        <input type="number"
+               step="0.01"
+               name="price"
+               placeholder="Enter Product Price"
+               required>
+
+        <textarea name="description"
+                  placeholder="Enter Product Description"></textarea>
+
+        <button type="submit">
+            Add Product 🚀
+        </button>
+
+    </form>
+
+    <a href="/index.html">
+
+        <button class="back-btn">
+            Back To Home
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+</html>

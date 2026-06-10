@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Edit Product</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    width:450px;
+    border-radius:15px;
+    box-shadow:0px 5px 20px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-top:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    border:none;
+    background:#4facfe;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#008cff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>✏ Edit Product</h1>
+
+<form action="/updateproduct" method="post">
+
+<input type="number" name="pid"
+th:value="${product.pid}" readonly>
+
+<input type="text" name="pname"
+th:value="${product.pname}" required>
+
+<input type="text" name="brand"
+th:value="${product.brand}" required>
+
+<input type="text" name="category"
+th:value="${product.category}" required>
+
+<input type="number" name="quantity"
+th:value="${product.quantity}" required>
+
+<input type="number" name="price"
+th:value="${product.price}" required>
+
+<input type="text" name="description"
+th:value="${product.description}" required>
+
+<button type="submit">
+Update Product 🚀
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
